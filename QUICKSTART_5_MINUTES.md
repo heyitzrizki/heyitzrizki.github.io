@@ -1,39 +1,41 @@
-# Panduan 5 Menit Langsung Jalan — MCP Monetize Kit
+# 5-Minute Quickstart — MCP Monetize Kit
 
-Panduan praktis tanpa jargon rumit untuk menyalakan server MCP berbayar, mencoba dasbor demo interaktif, menghubungkannya ke Claude/Cursor, dan menaruh halaman landing page secara gratis (\$0).
+Get a monetized, multi-tenant MCP server running locally or in Docker in five minutes.
 
 ---
 
-## Menit 1–2: Nyalakan Server (Pilih Salah Satu Cara)
+## Minute 1–2: Start the Server
 
-### Cara A — Langsung di Laptop (Node 24+)
+### Option A — Local (Node.js 24+)
 ```powershell
 Copy-Item .env.example .env
 npm.cmd install
 npm.cmd run build
-$env:ADMIN_SECRET="ganti-dengan-rahasia-minimal-16-karakter"
+$env:ADMIN_SECRET="replace-with-strong-secret-min-16-chars"
 $env:ENABLE_DEMO_MODE="true"
 npm.cmd run dev:server
 ```
+*(Use `npm` instead of `npm.cmd` on macOS/Linux.)*
 
-### Cara B — Sekali Klik via Docker
-```powershell
+### Option B — One-Command Docker
+```bash
 docker compose up -d --build
 ```
 
 ---
 
-## Menit 3: Buka Landing Page & Dasbor Demo Interaktif
-1. Buka browser ke **`http://127.0.0.1:3000`** untuk melihat **Landing Page** produk.
-2. Klik **"Coba Live Demo Interaktif"** atau buka **`http://127.0.0.1:3000/demo`**:
-   - Klik **Buat Akun Demo (1 Klik)** → otomatis dapat tenant + API Key + **3 kredit**.
-   - Klik **Analisis Teks (1 Kredit)** dan **Hitung Invoice (2 Kredit)** sampai kredit habis → lihat server otomatis memblokir pemanggilan berikutnya dengan pesan *Insufficient credits*.
-   - Klik **Simulasikan Bayar +10 Kredit** → lihat saldo langsung bertambah dan riwayat pemakaian ter-update.
+## Minute 3: Explore the Landing Page, Sandbox & Customer Portal
+1. **Landing Page:** `http://127.0.0.1:3000/`
+2. **Interactive Live Demo:** `http://127.0.0.1:3000/demo`
+   - Click **Create Demo Account (1 Click)** to provision a tenant (`3` credits) and API Key.
+   - Invoke **Analyze Text (1 Credit)** and **Calculate Invoice (2 Credits)** until credits hit `0` and the server blocks further calls.
+   - Click **Simulate Payment +10 Credits** to watch an HMAC-signed Creem webhook replenish the balance.
+3. **White-Label Customer Portal:** `http://127.0.0.1:3000/portal`
+   - View remaining credits, active plan, rate limits, usage history, and ready-to-copy Claude/Cursor JSON configuration.
 
 ---
 
-## Menit 4: Pasang ke Claude Desktop / Cursor
-Tambahkan MCP server berbayar Anda ke konfigurasi client MCP (contoh via `mcp-remote` atau HTTP client yang mendukung Streamable HTTP + header `Authorization`):
+## Minute 4: Connect Claude Desktop or Cursor
 
 ```json
 {
@@ -41,7 +43,7 @@ Tambahkan MCP server berbayar Anda ke konfigurasi client MCP (contoh via `mcp-re
     "my-paid-mcp": {
       "url": "http://127.0.0.1:3000/mcp",
       "headers": {
-        "Authorization": "Bearer PASTE_API_KEY_DARI_DEMO_DI_SINI"
+        "Authorization": "Bearer PASTE_YOUR_API_KEY_HERE"
       }
     }
   }
@@ -50,10 +52,8 @@ Tambahkan MCP server berbayar Anda ke konfigurasi client MCP (contoh via `mcp-re
 
 ---
 
-## Menit 5: Pasang Kasir Pembayaran & Hosting Gratis (\$0 Domain)
-1. **Kasir (Creem.io / Polar.sh):**
-   - Arahkan Webhook URL di dashboard Creem ke `https://<server-anda>/webhooks/creem` (atau `/webhooks/polar` untuk Polar.sh).
-   - Simpan *Webhook Secret* ke `.env` (`CREEM_WEBHOOK_SECRET` / `POLAR_WEBHOOK_SECRET`).
-   - Matikan mode demo (`ENABLE_DEMO_MODE=false`) saat siap menerima transaksi nyata.
-2. **Hosting Landing Page Gratis (\$0):**
-   - File statis `docs/index.html` bisa langsung di-host **100% gratis** di **GitHub Pages** (Settings → Pages → Deploy from branch `main` folder `/docs`) atau **Cloudflare Pages**, tanpa perlu beli domain baru.
+## Minute 5: Connect Billing Webhooks & Deploy
+1. Point your **Creem.io** webhook to `https://<your-domain>/webhooks/creem` (or **Polar.sh** to `/webhooks/polar`).
+2. Add `CREEM_WEBHOOK_SECRET` / `POLAR_WEBHOOK_SECRET` to `.env`.
+3. Set `ENABLE_DEMO_MODE=false` before going live with real customer payments.
+4. Host the static landing page (`docs/index.html`) for **$0** on GitHub Pages or Cloudflare Pages.
