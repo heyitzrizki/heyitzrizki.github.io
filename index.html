@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MCP Monetize Kit — Production Revenue &amp; Security Infrastructure for MCP Servers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --blue: #1652F0;
@@ -21,19 +24,29 @@
       --slate: #475569;
       --line: #E2E8F0;
       --charcoal: #181A1F;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font-family: var(--font-sans);
       color: var(--ink);
       background: var(--white);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    h1, h2, h3, .brand, .metric-big, .price-val, .split-kpi-num {
+      font-family: var(--font-display);
+    }
+    .metric-big, .price-val, .split-kpi-num {
+      font-variant-numeric: tabular-nums;
+    }
+    button, select, input { font-family: var(--font-sans); }
+    .mono, code, pre {
+      font-family: var(--font-mono);
     }
     .container {
       max-width: 1140px;
