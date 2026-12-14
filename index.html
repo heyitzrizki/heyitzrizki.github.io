@@ -173,6 +173,48 @@
       background: var(--mint-soft);
       display: inline-block;
       box-shadow: 0 0 0 4px rgba(100, 223, 182, 0.25);
+      animation: pulse-live 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse-live {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(100, 223, 182, 0.22); }
+      50% { box-shadow: 0 0 0 7px rgba(100, 223, 182, 0.06); }
+    }
+    @keyframes flow-dash {
+      to { stroke-dashoffset: -24; }
+    }
+    .flow-line {
+      stroke-dasharray: 6 6;
+      animation: flow-dash 1.8s linear infinite;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-d1 { transition-delay: 80ms; }
+    .reveal-d2 { transition-delay: 160ms; }
+    .arch-card, .price-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .arch-card:hover, .price-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(10, 25, 47, 0.08);
+    }
+    .slide-fade {
+      animation: slide-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slide-in {
+      from { opacity: 0.45; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dot-live, .flow-line, .slide-fade { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .arch-card, .price-card { transition: none !important; }
     }
     .hero h1 {
       font-size: clamp(32px, 4.2vw, 52px);
@@ -582,15 +624,15 @@
           <rect x="4" y="68" width="84" height="22" rx="6" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)"/>
           <text x="46" y="83" fill="#fff" font-size="10" font-family="monospace" text-anchor="middle">AI AGENT</text>
 
-          <path d="M88 19 C130 19, 130 49, 174 49" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/>
-          <path d="M88 49 L174 49" stroke="#64DFB6" stroke-width="2"/>
-          <path d="M88 79 C130 79, 130 49, 174 49" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/>
+          <path d="M88 19 C130 19, 130 49, 174 49" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" class="flow-line"/>
+          <path d="M88 49 L174 49" stroke="#64DFB6" stroke-width="2" class="flow-line"/>
+          <path d="M88 79 C130 79, 130 49, 174 49" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" class="flow-line"/>
 
           <rect x="174" y="28" width="112" height="42" rx="12" fill="#1652F0" stroke="#64DFB6" stroke-width="1.8"/>
           <text x="230" y="47" fill="#fff" font-size="11" font-weight="700" font-family="sans-serif" text-anchor="middle">MCP Kit</text>
           <text x="230" y="61" fill="#64DFB6" font-size="9" font-family="monospace" text-anchor="middle">AUTH + METER</text>
 
-          <path d="M286 49 L322 49" stroke="#64DFB6" stroke-width="2"/>
+          <path d="M286 49 L322 49" stroke="#64DFB6" stroke-width="2" class="flow-line"/>
           <rect x="322" y="31" width="92" height="36" rx="10" fill="rgba(52,211,153,0.16)" stroke="#64DFB6" stroke-width="1.4"/>
           <text x="368" y="48" fill="#fff" font-size="10" font-weight="700" font-family="sans-serif" text-anchor="middle">Your Tools</text>
           <text x="368" y="60" fill="#64DFB6" font-size="9" font-family="monospace" text-anchor="middle">200 OK</text>
@@ -628,15 +670,15 @@
   <!-- DEEP NAVY METRICS BAND -->
   <section class="metrics-band">
     <div class="container">
-      <div class="metrics-row">
+      <div class="metrics-row reveal">
         <div class="metric-big">11,000<span class="mint">+</span></div>
         <div class="metric-caption" data-i18n="metrics.m1">MCP servers live across developer ecosystems in late 2026</div>
       </div>
-      <div class="metrics-row">
+      <div class="metrics-row reveal reveal-d1">
         <div class="metric-big">&lt;5<span class="mint">%</span></div>
         <div class="metric-caption" data-i18n="metrics.m2">Currently monetized with multi-tenant auth and production billing</div>
       </div>
-      <div class="metrics-row">
+      <div class="metrics-row reveal reveal-d2">
         <div class="metric-big" data-i18n-html="metrics.m3num">5 <span class="mint">Min</span></div>
         <div class="metric-caption" data-i18n="metrics.m3">From git clone to a paid MCP server with live Creem/Polar webhooks in Docker</div>
       </div>
@@ -654,7 +696,7 @@
 
       <div class="grid-3">
         <!-- Diagram 1 -->
-        <div class="arch-card">
+        <div class="arch-card reveal">
           <div class="svg-panel">
             <svg viewBox="0 0 320 138" fill="none" aria-label="Manual 4-step plumbing vs createMonetizedTool">
               <text x="10" y="18" fill="#475569" font-size="10" font-family="monospace" font-weight="700">DIY PLUMBING · 4 SILOED SYSTEMS</text>
@@ -669,7 +711,7 @@
               <text x="292" y="56" fill="#64748B" font-size="9" font-family="monospace" text-anchor="middle">Audit</text>
 
               <text x="10" y="84" fill="#1652F0" font-size="10" font-family="monospace" font-weight="700">WITH MCP MONETIZE KIT</text>
-              <line x1="22" y1="108" x2="292" y2="108" stroke="#1652F0" stroke-width="2.5"/>
+              <line x1="22" y1="108" x2="292" y2="108" stroke="#1652F0" stroke-width="2.5" class="flow-line"/>
               <circle cx="22" cy="108" r="5" fill="#1652F0"/>
               <rect x="86" y="93" width="148" height="30" rx="15" fill="#1652F0"/>
               <text x="160" y="112" fill="#fff" font-size="10" font-family="monospace" font-weight="700" text-anchor="middle">createMonetizedTool()</text>
@@ -683,13 +725,13 @@
         </div>
 
         <!-- Diagram 2 -->
-        <div class="arch-card">
+        <div class="arch-card reveal reveal-d1">
           <div class="svg-panel">
             <svg viewBox="0 0 320 138" fill="none" aria-label="Atomic credit deduction and auto-refund flow">
               <rect x="8" y="52" width="76" height="32" rx="8" fill="#1652F0"/>
               <text x="46" y="72" fill="#fff" font-size="10" font-family="sans-serif" font-weight="700" text-anchor="middle">Tool Call</text>
 
-              <path d="M84 68 C115 68, 115 32, 152 32" stroke="#059669" stroke-width="2.2"/>
+              <path d="M84 68 C115 68, 115 32, 152 32" stroke="#059669" stroke-width="2.2" class="flow-line"/>
               <path d="M84 68 C115 68, 115 104, 152 104" stroke="#F97316" stroke-width="2" stroke-dasharray="4 3"/>
 
               <rect x="152" y="16" width="156" height="34" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
@@ -708,7 +750,7 @@
         </div>
 
         <!-- Diagram 3 -->
-        <div class="arch-card">
+        <div class="arch-card reveal reveal-d2">
           <div class="svg-panel">
             <svg viewBox="0 0 320 138" fill="none" aria-label="Creem and Polar MoR webhook pipeline">
               <rect x="10" y="18" width="136" height="34" rx="8" fill="#0A192F"/>
@@ -716,8 +758,8 @@
               <rect x="10" y="82" width="136" height="34" rx="8" fill="#0A192F"/>
               <text x="78" y="103" fill="#fff" font-size="10" font-family="monospace" font-weight="700" text-anchor="middle">Polar.sh · GitHub MoR</text>
 
-              <path d="M146 35 L186 68" stroke="#1652F0" stroke-width="2"/>
-              <path d="M146 99 L186 68" stroke="#1652F0" stroke-width="2"/>
+              <path d="M146 35 L186 68" stroke="#1652F0" stroke-width="2" class="flow-line"/>
+              <path d="M146 99 L186 68" stroke="#1652F0" stroke-width="2" class="flow-line"/>
 
               <rect x="186" y="34" width="124" height="68" rx="12" fill="#fff" stroke="#1652F0" stroke-width="1.8"/>
               <circle cx="202" cy="54" r="4" fill="#34D399"/>
@@ -791,7 +833,7 @@
       </div>
 
       <div class="grid-3">
-        <div class="price-card">
+        <div class="price-card reveal">
           <h3>Indie / Solo</h3>
           <div class="price-val">$249 <span data-i18n="price.once">one-time</span></div>
           <p style="font-size:14px;color:var(--slate);margin:0;" data-i18n="price.p1d">For solo founders launching 1 commercial MCP product.</p>
@@ -804,7 +846,7 @@
           <a href="#pricing" class="btn btn-outline" data-i18n="price.p1cta">Choose Indie</a>
         </div>
 
-        <div class="price-card featured">
+        <div class="price-card featured reveal reveal-d1">
           <span class="eyebrow mono" style="margin-bottom:4px;" data-i18n="price.popular">MOST POPULAR</span>
           <h3>Team / Startup</h3>
           <div class="price-val">$699 <span data-i18n="price.once">one-time</span></div>
@@ -818,7 +860,7 @@
           <a href="#pricing" class="btn btn-blue" data-i18n="price.p2cta">Choose Team</a>
         </div>
 
-        <div class="price-card">
+        <div class="price-card reveal reveal-d2">
           <h3>Agency White-Label</h3>
           <div class="price-val">$1,499 <span data-i18n="price.once">one-time</span></div>
           <p style="font-size:14px;color:var(--slate);margin:0;" data-i18n="price.p3d">For AI agencies building &amp; reselling custom MCP systems to enterprise clients.</p>
@@ -1502,6 +1544,12 @@
       document.getElementById('mockChips').innerHTML = s.chips.map((c, i) =>
         '<span class="chip' + (i === 0 ? ' active' : '') + '">' + c + '</span>'
       ).join('');
+      const mockCard = document.getElementById('mockupPanel');
+      if (mockCard) {
+        mockCard.classList.remove('slide-fade');
+        void mockCard.offsetWidth;
+        mockCard.classList.add('slide-fade');
+      }
     }
 
     function applyLanguage(lang) {
@@ -1552,6 +1600,23 @@
       try { saved = localStorage.getItem('mcp_kit_lang'); } catch {}
       const chosen = (queryLang && TRANSLATIONS[queryLang]) ? queryLang : ((saved && TRANSLATIONS[saved]) ? saved : 'en');
       applyLanguage(chosen);
+    })();
+
+    (function initReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach((el) => io.observe(el));
     })();
   </script>
 </body>
